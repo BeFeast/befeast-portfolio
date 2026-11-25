@@ -1,0 +1,32 @@
+---
+interface Props { products: number; platforms: number }
+const { products, platforms } = Astro.props;
+const stats = [
+  { value: String(products), label: 'products', note: 'designed, built and run by the studio' },
+  { value: String(platforms), label: 'platforms', note: 'web, desktop, audio plugins, chat' },
+  { value: '100%', label: 'self-hosted', note: 'own hardware, GPUs rented by the minute' },
+];
+---
+<div class="wrap">
+  <dl class="stats card">
+    {stats.map((s) => (
+      <div>
+        <dt>{s.value} <span>{s.label}</span></dt>
+        <dd>{s.note}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; overflow: hidden; }
+  .stats > div { padding: 22px 24px; border-left: 1px solid var(--line); }
+  .stats > div:first-child { border-left: 0; }
+  dt { font-size: 30px; font-weight: 650; letter-spacing: -1.2px; color: var(--navy); line-height: 1; }
+  dt span { font-size: 14px; font-weight: 550; letter-spacing: 0; color: var(--blue); margin-left: 4px; }
+  dd { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 650px) {
+    .stats { grid-template-columns: 1fr; }
+    .stats > div { border-left: 0; }
+    .stats > div + div { border-top: 1px solid var(--line); }
+  }
+</style>

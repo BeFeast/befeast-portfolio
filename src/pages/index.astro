@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import FeaturedProduct from '../components/FeaturedProduct.astro';
+import CompactCard from '../components/CompactCard.astro';
+import HowWeBuild from '../components/HowWeBuild.astro';
+
+const all = (await getCollection('products', ({ data }) => data.enabled)).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((e) => e.data.tier === 'featured' && !e.data.howWeBuild);
+const compact = all.filter((e) => e.data.tier === 'compact');
+const client = all.filter((e) => e.data.tier === 'client');
+const maestro = all.find((e) => e.data.howWeBuild);
+
+// Screenshots live in src/assets/screens/<file>. Missing files render a placeholder, so the build never blocks on captures.
+const screens = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.{png,jpg,jpeg,webp}', { eager: true });
+const shot = (file?: string) => (file ? screens[`/src/assets/screens/${file}`]?.default : undefined);
+
+const title = 'BeFeast — Small studio. Real products.';
+const description =
+  'BeFeast is a small software studio that designs, builds and runs its own products: GPU audio pipelines, desktop apps and developer infrastructure, on its own hardware, with a fleet of AI agents.';
+---
+<Base title={title} description={description}>
+  <Hero />
+  <Stats products={all.length} platforms={4} />
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Products</div>
+        <h2 id="products-title">Built here, run here.</h2>
+        <p class="lede">Each of these is in use today, on hardware we own. Sources are public where the product is.</p>
+      </div>
+      {featured.map((e, i) => <FeaturedProduct entry={e} image={shot(e.data.screenshot)} flip={i % 2 === 1} />)}
+    </div>
+  </section>
+
+  {maestro && <HowWeBuild entry={maestro} image={shot(maestro.data.screenshot)} />}
+
+  <section id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">More from the studio</div>
+        <h2 id="more-title">Plugins, utilities and sharp little tools.</h2>
+      </div>
+      <div class="cards">{compact.map((e) => <CompactCard entry={e} />)}</div>
+    </div>
+  </section>
+
+  {client.length > 0 && (
+    <section id="client-work" aria-labelledby="client-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Client work</div>
+          <h2 id="client-title">Built to order.</h2>
+        </div>
+        <div class="cards">{client.map((e) => <CompactCard entry={e} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="section-head">
+        <div class="eyebrow">About</div>
+        <h2 id="about-title">A studio the size of one desk.</h2>
+      </div>
+      <div class="about-text">
+        <p class="lede">
+          BeFeast is an independent software studio. We take an idea from a sketch to a product people use,
+          and then keep it running: the code, the GPUs, the release pipeline and the servers are all ours.
+          Most of the typing is done by AI agents. The decisions are not.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact card">
+      <div>
+        <h2 id="contact-title">Have a product in mind?</h2>
+        <p class="lede">One email is all it takes. No forms, no funnels.</p>
+      </div>
+      <a class="btn" href="mailto:support@befeast.com">Get in touch</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .about-text { max-width: 720px; }
+  .contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 40px 44px; flex-wrap: wrap; }
+  .contact .lede { margin-top: 8px; }
+  @media (max-width: 930px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 650px) { .cards { grid-template-columns: 1fr; } .contact { padding: 28px 24px; } }
+</style>

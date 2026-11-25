@@ -1,0 +1,16 @@
+name: Maestro
+tagline: The software factory behind everything else.
+description: >-
+  A single Go daemon that runs our whole fleet of projects. It picks up labelled issues,
+  starts AI coding agents in isolated git worktrees, opens pull requests, drives them through
+  CI and an automated review gate, and merges. Risky actions wait for a human. Maestro builds
+  itself the same way and self-deploys on merge.
+tier: featured
+order: 0
+status: production
+category: Dev infrastructure · AI orchestration
+stack: [Go, SQLite, git worktrees, multi-model routing, Mission Control dashboard]
+source: https://github.com/BeFeast/maestro
+screenshot: maestro.png
+screenshotAlt: Maestro Mission Control dashboard listing projects, workers and approvals
+howWeBuild: true

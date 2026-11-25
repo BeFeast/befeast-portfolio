@@ -1,0 +1,12 @@
+name: Panoptikon
+tagline: The all-seeing eye for your network.
+description: >-
+  A self-hosted network operations console: device discovery, router management, port scans,
+  DNS logs and live traffic streaming into one operator UI. Every feature ships with an
+  end-to-end browser test.
+tier: compact
+order: 10
+status: production
+category: Network operations
+stack: [Rust / axum, Next.js, MikroTik API, WebSocket, Playwright]
+source: https://github.com/BeFeast/panoptikon

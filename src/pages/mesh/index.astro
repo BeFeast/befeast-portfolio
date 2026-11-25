@@ -1,0 +1,55 @@
+---
+import Mesh from '../../layouts/Mesh.astro';
+import MeshEmail from '../../components/MeshEmail.astro';
+
+const title = 'OK Labs Mesh';
+const description =
+  'OK Labs Mesh is a private, invite-only mesh VPN run by Oleg Kossoy (BeFeast) for family, friends and a small team, built on the Tailscale apps and a self-hosted headscale server.';
+---
+<Mesh title={title} description={description} path="/mesh/">
+  <section class="mesh-doc flush" aria-labelledby="mesh-title">
+    <div class="wrap">
+      <div class="eyebrow">Private service · Invite only</div>
+      <h1 id="mesh-title">OK Labs Mesh</h1>
+      <p class="lede">
+        OK Labs Mesh is a private, invite-only mesh VPN that Oleg Kossoy (BeFeast) runs for family,
+        friends and a small team. It connects their devices to each other and to a self-hosted home lab.
+      </p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Joins each member's phones, laptops and computers into one private network, wherever the devices are.</li>
+        <li>Gives every device a private mesh address, so devices can reach each other and the home lab directly.</li>
+        <li>Encrypts traffic between devices end to end with WireGuard.</li>
+      </ul>
+
+      <h2>How it works</h2>
+      <p>
+        Members use the official Tailscale client apps on their devices. Instead of Tailscale's hosted
+        service, the apps are coordinated by a self-hosted <a href="https://github.com/juanfont/headscale" rel="noopener">headscale</a> server (an open-source implementation of the Tailscale control server) that BeFeast operates. The
+        server hands out keys and addresses and tells devices how to find each other. The traffic itself
+        goes directly between the devices or, when no direct path is possible, through relay servers that
+        only see encrypted packets.
+      </p>
+
+      <h2>Sign in with Google</h2>
+      <p>
+        When an invited person adds a device, the mesh server asks them to sign in with Google. This is used
+        only to identify the person: OK Labs Mesh requests the basic OpenID Connect scopes <code>openid</code>, <code>email</code> and <code>profile</code>, and checks the email address against
+        an explicit allow-list of invited people. Anyone not on the list cannot join. There is no public
+        sign-up, no fee, and OK Labs Mesh does not access Gmail, Drive, contacts or any other Google data.
+      </p>
+
+      <h2>Policies and contact</h2>
+      <p>
+        How Google account data and device data are used, stored and deleted is described in the <a href="/mesh/privacy/">Privacy Policy</a>. Use of the service is covered by the <a href="/mesh/terms/">Terms of Service</a>.
+      </p>
+      <p>Contact: <MeshEmail /></p>
+
+      <div class="doc-links">
+        <a class="btn" href="/mesh/privacy/">Privacy Policy</a>
+        <a class="btn secondary" href="/mesh/terms/">Terms of Service</a>
+      </div>
+    </div>
+  </section>
+</Mesh>

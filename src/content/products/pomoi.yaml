@@ -1,0 +1,16 @@
+name: pomoi
+tagline: Files, pages and short links for people and their agents.
+description: >-
+  One small platform behind three domains. pomoi.co shares files with resumable uploads up
+  to 50 GB. html.me.uk hosts sandboxed HTML pages, so an AI agent can publish a report with
+  one request. oklb.uk turns any of it into a short link. A single Go binary, our own
+  storage, invite-only.
+tier: featured
+order: 7
+status: production
+badge: Case study
+category: Web platform · Dev infrastructure
+stack: [Go, Postgres, TUS resumable uploads, sandboxed HTML hosting, short links]
+url: https://pomoi.co
+screenshot: pomoi.png
+screenshotAlt: pomoi HTML library with favourite publications

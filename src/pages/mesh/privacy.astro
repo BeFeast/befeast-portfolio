@@ -1,0 +1,128 @@
+---
+import Mesh from '../../layouts/Mesh.astro';
+import MeshEmail from '../../components/MeshEmail.astro';
+
+const title = 'Privacy Policy — OK Labs Mesh';
+const description =
+  'How OK Labs Mesh accesses, uses, stores, shares and deletes Google account data and device data.';
+---
+<Mesh title={title} description={description} path="/mesh/privacy/">
+  <article class="mesh-doc" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="eyebrow">Privacy Policy</div>
+      <h1 id="privacy-title">OK Labs Mesh Privacy Policy</h1>
+      <p class="meta">Effective date: 31 October 2026</p>
+      <p class="lede">
+        OK Labs Mesh (“the service”) is a private, invite-only mesh VPN operated by Oleg Kossoy (BeFeast)
+        in Israel for family, friends and a small team. This policy explains what information the service
+        accesses, how it is used, stored and shared, and how it is deleted. “We” means the operator.
+      </p>
+
+      <h2>1. Information we receive from Google</h2>
+      <p>
+        When you sign in with Google to add a device, the service requests only the OpenID Connect scopes <code>openid</code>, <code>email</code> and <code>profile</code>. With them Google shares:
+      </p>
+      <ul>
+        <li>your Google account ID (the OpenID Connect subject identifier);</li>
+        <li>your email address and whether Google has verified it;</li>
+        <li>your name;</li>
+        <li>the URL of your Google profile picture.</li>
+      </ul>
+      <p>
+        We do not request or receive access to Gmail, Google Drive, Google Contacts, Google Calendar or any
+        other Google API or Google user data. We never see your Google password.
+      </p>
+
+      <h2>2. Information from your devices</h2>
+      <p>
+        When you connect a device with the Tailscale client app, the app reports technical details that the
+        mesh server needs to run the network: the device name, its operating system and client version, the
+        mesh IP addresses assigned to it, the time it was last seen, the public IP address (endpoint) it
+        connects from, and the public keys it uses to set up encrypted connections.
+      </p>
+
+      <h2>3. How we use the information</h2>
+      <p>Information received from Google is used only to:</p>
+      <ul>
+        <li>check your email address against the allow-list of invited people;</li>
+        <li>create your user account on the mesh server;</li>
+        <li>label your devices in the admin interface, so the operator can see whose device is whose.</li>
+      </ul>
+      <p>
+        Device information is used only to run the network: to connect devices to each other, to show
+        device status in the admin interface, and to troubleshoot problems.
+      </p>
+      <p>
+        We do not sell this information. We do not use it for advertising, for profiling, or to train
+        artificial intelligence or machine learning models, and we do not use it for any purpose other than
+        the ones listed above.
+      </p>
+
+      <h2>4. How the information is stored</h2>
+      <p>
+        The information is stored on a self-hosted server operated by BeFeast in Israel: in the database of
+        the headscale mesh server and in Headplane, its admin interface. The Tailscale apps talk to the mesh
+        server over an encrypted connection.
+      </p>
+
+      <h2>5. Sharing</h2>
+      <p>
+        We do not share information received from Google, or device information, with third parties. We
+        would disclose it only if the law required us to.
+      </p>
+      <p>
+        Inside the mesh, the Tailscale apps of other members whose devices are allowed to connect to yours
+        may show your device's name and mesh address, and your name, email address and profile picture as
+        its owner. This is how the Tailscale apps display the devices on a network.
+      </p>
+
+      <h2>6. Network traffic</h2>
+      <p>
+        Traffic between devices on the mesh is end-to-end encrypted with WireGuard. The service does not
+        inspect or record what you send. When two devices cannot connect directly, their encrypted packets
+        may pass through Tailscale's public DERP relay servers, which see only encrypted packets and the
+        addresses needed to deliver them.
+      </p>
+      <p>
+        The Tailscale client apps are made by Tailscale Inc. and are covered by <a href="https://tailscale.com/privacy-policy" rel="noopener">Tailscale's own privacy policy</a>.
+        For example, the apps may send diagnostic logs to Tailscale. That data is handled by Tailscale, not
+        by OK Labs Mesh.
+      </p>
+
+      <h2>7. These web pages</h2>
+      <p>
+        The OK Labs Mesh pages on portfolio.befeast.com use no cookies, scripts, tracking or analytics. They
+        are delivered through Cloudflare, which processes visitors' IP addresses to serve the pages.
+      </p>
+
+      <h2>8. Retention and deletion</h2>
+      <p>
+        We keep your account and device information for as long as you have access to the mesh. When your
+        access is removed, your account and device records are deleted within 30 days. You can ask us to
+        delete them at any time by emailing <MeshEmail />; we will delete them within 30 days of your request.
+      </p>
+      <p>
+        You can also remove the service's connection to your Google account at <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>.
+        This stops future sign-ins; to have stored data deleted, email us as above.
+      </p>
+
+      <h2>9. Google API Services User Data Policy</h2>
+      <p>
+        OK Labs Mesh's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+
+      <h2>10. Changes to this policy</h2>
+      <p>
+        If this policy changes, the new version will be published on this page with a new effective date.
+      </p>
+
+      <h2>11. Contact</h2>
+      <p>Questions about this policy or your data: <MeshEmail /></p>
+
+      <p class="note">
+        See also the <a href="/mesh/">OK Labs Mesh overview</a> and the <a href="/mesh/terms/">Terms of Service</a>.
+      </p>
+    </div>
+  </article>
+</Mesh>

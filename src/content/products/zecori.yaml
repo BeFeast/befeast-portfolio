@@ -1,0 +1,18 @@
+name: Zecori
+tagline: Your AI treasurer.
+description: >-
+  One calm view of AI subscriptions and API accounts: what you can use right now, how much
+  is left and when it resets, what you have paid and what is coming. Payments, accruals and
+  estimates stay separate. It never moves money or routes requests. Menu-bar widgets for
+  macOS and Linux desktops.
+tier: featured
+order: 6
+status: beta
+badge: Beta
+category: Web app · Desktop widgets
+stack: [Next.js, TypeScript, Drizzle, Postgres, Python collector, Swift menu-bar widget]
+url: https://zecori.befeast.com
+source: https://github.com/BeFeast/ai-bills
+screenshot: zecori.png
+screenshotAlt: Zecori accounts view with remaining allowance per session and per week
+screenshotNote: Account e-mail addresses replaced with fictional ones

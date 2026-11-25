@@ -1,0 +1,11 @@
+name: S1A Delay
+tagline: A hybrid analog/digital delay.
+description: >-
+  A delay plugin (VST3, AU) with modulation, analog-voiced emulation and tempo sync.
+  Validated with pluginval at maximum strictness. macOS Apple Silicon first.
+tier: compact
+order: 14
+status: private
+badge: Private
+category: Audio plugin
+stack: ["C++20", JUCE 8, CMake]

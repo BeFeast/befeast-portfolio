@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProductLinks from './ProductLinks.astro';
+interface Props { entry: CollectionEntry<'products'> }
+const p = Astro.props.entry.data;
+---
+<article class="card lift compact">
+  <div class="eyebrow">{p.category}</div>
+  <h3>{p.name} {p.badge && <span class:list={['pill', { private: p.status === 'private' }]}>{p.badge}</span>}</h3>
+  <p class="tagline">{p.tagline}</p>
+  <p class="desc">{p.description}</p>
+  <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
+  {(p.url || p.source) && <ProductLinks product={p} />}
+</article>
+<style>
+  .compact { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .compact .eyebrow { margin-bottom: 2px; }
+  h3 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tagline { font-weight: 550; color: var(--navy); }
+  .desc { font-size: 14px; color: #4a5a7a; flex: 1; }
+  .compact :global(.links) { margin-top: 6px; font-size: 13px; }
+</style>

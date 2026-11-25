@@ -1,0 +1,12 @@
+name: GearIQ
+tagline: Know the real price before you buy.
+description: >-
+  A shopping companion for musicians importing gear: a virtual cart that predicts the total
+  landed cost, including shipping, customs and fees, then tracks each order and learns from
+  what it actually cost.
+tier: compact
+order: 15
+status: private
+badge: Private
+category: Web app
+stack: [Next.js, FastAPI, Postgres]

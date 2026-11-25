@@ -1,0 +1,78 @@
+---
+import Mesh from '../../layouts/Mesh.astro';
+import MeshEmail from '../../components/MeshEmail.astro';
+
+const title = 'Terms of Service — OK Labs Mesh';
+const description = 'Terms for using OK Labs Mesh, a private, invite-only mesh VPN operated by Oleg Kossoy (BeFeast).';
+---
+<Mesh title={title} description={description} path="/mesh/terms/">
+  <article class="mesh-doc" aria-labelledby="terms-title">
+    <div class="wrap">
+      <div class="eyebrow">Terms of Service</div>
+      <h1 id="terms-title">OK Labs Mesh Terms of Service</h1>
+      <p class="meta">Effective date: 31 October 2026</p>
+      <p class="lede">
+        These terms apply to OK Labs Mesh (“the service”), a private, invite-only mesh VPN operated by
+        Oleg Kossoy (BeFeast). By signing in to the service or connecting a device to it, you agree to them.
+      </p>
+
+      <h2>1. The service</h2>
+      <p>
+        OK Labs Mesh connects the devices of invited family members, friends and team members to each other
+        and to a self-hosted home lab. It is a private service, not a commercial product, and there is no fee.
+      </p>
+
+      <h2>2. Access</h2>
+      <p>
+        Access is by invitation only: you can join only if the operator has added your email address to the
+        allow-list. The operator may suspend or revoke your access at any time, for any reason, with or
+        without notice. You can stop using the service at any time and ask for your data to be deleted, as
+        described in the <a href="/mesh/privacy/">Privacy Policy</a>.
+      </p>
+
+      <h2>3. Acceptable use</h2>
+      <p>You must not use the service:</p>
+      <ul>
+        <li>for any illegal activity;</li>
+        <li>to attack, scan, or try to gain unauthorised access to other devices or services, on the mesh or elsewhere;</li>
+        <li>to disrupt the service or the devices connected to it.</li>
+      </ul>
+
+      <h2>4. Third-party software</h2>
+      <p>
+        The service is used through the official Tailscale client apps, which are made by Tailscale Inc. and
+        are subject to <a href="https://tailscale.com/terms" rel="noopener">Tailscale's own terms</a> and <a href="https://tailscale.com/privacy-policy" rel="noopener">privacy policy</a>. Signing in with
+        Google is subject to Google's terms.
+      </p>
+
+      <h2>5. No warranty</h2>
+      <p>
+        The service is provided “as is” and “as available”, without warranty of any kind. There is no
+        guarantee of uptime, availability or performance, and the service may change or stop at any time.
+      </p>
+
+      <h2>6. Limitation of liability</h2>
+      <p>
+        To the extent the law allows, the operator is not liable for any loss or damage arising from the use
+        of, or the inability to use, the service.
+      </p>
+
+      <h2>7. Privacy</h2>
+      <p>
+        How the service handles Google account data and device data is described in the <a href="/mesh/privacy/">Privacy Policy</a>.
+      </p>
+
+      <h2>8. Changes to these terms</h2>
+      <p>
+        If these terms change, the new version will be published on this page with a new effective date.
+      </p>
+
+      <h2>9. Contact</h2>
+      <p>Questions about these terms: <MeshEmail /></p>
+
+      <p class="note">
+        See also the <a href="/mesh/">OK Labs Mesh overview</a> and the <a href="/mesh/privacy/">Privacy Policy</a>.
+      </p>
+    </div>
+  </article>
+</Mesh>

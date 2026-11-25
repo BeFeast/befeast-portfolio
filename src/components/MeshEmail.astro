@@ -1,0 +1,6 @@
+---
+// Contact address for the OK Labs Mesh pages. The <!--email_off--> markers tell Cloudflare Email
+// Obfuscation to leave the address alone, so it stays readable without JavaScript.
+const address = 'oleg@befeast.com';
+---
+<Fragment set:html={`<!--email_off--><a href="mailto:${address}">${address}</a><!--/email_off-->`} />

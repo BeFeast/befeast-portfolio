@@ -1,0 +1,32 @@
+---
+const nav = [
+  { href: '/#products', label: 'Products' },
+  { href: '/#how-we-build', label: 'How we build' },
+  { href: '/#about', label: 'About' },
+];
+---
+<header class="topbar">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="BeFeast home">
+      <img src="/brand/befeast-wordmark-colour.svg" alt="BeFeast" width="106" height="28" />
+    </a>
+    <nav aria-label="Primary">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a class="btn small" href="mailto:support@befeast.com">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .topbar { position: sticky; top: 0; z-index: 10; background: #f6f9ffed; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .brand img { height: 28px; width: auto; }
+  nav { display: flex; align-items: center; gap: 24px; }
+  nav a { color: var(--navy); font-size: 14px; font-weight: 550; }
+  nav a.btn { color: #fff; }
+  @media (max-width: 650px) {
+    .bar { height: 60px; }
+    .brand img { height: 24px; }
+    nav { gap: 14px; }
+    nav a:not(.btn) { display: none; }
+  }
+</style>

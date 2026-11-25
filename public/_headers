@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers.
+# OK Labs Mesh pages (Google OAuth home, privacy policy, terms) must reach visitors with no JavaScript:
+# no-transform stops the Cloudflare edge from injecting the Web Analytics beacon and the
+# email-decode script into these responses.
+/mesh/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

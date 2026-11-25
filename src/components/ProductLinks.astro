@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { product: CollectionEntry<'products'>['data']; primaryAsButton?: boolean }
+const { product, primaryAsButton = false } = Astro.props;
+const host = product.url ? new URL(product.url).host : null;
+---
+<div class="links">
+  {product.url && (
+    <a class={primaryAsButton ? 'btn secondary small' : 'ext'} href={product.url} rel="noopener">{host}</a>
+  )}
+  {product.source && <a class="ext" href={product.source} rel="noopener">Source</a>}
+  {product.links.map((l) => <a class="ext" href={l.url} rel="noopener">{l.label}</a>)}
+</div>

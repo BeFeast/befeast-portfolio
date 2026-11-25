@@ -1,0 +1,16 @@
+name: OK Player
+tagline: A native media player for Windows and Linux.
+description: >-
+  Built on libmpv with two native shells, WinUI 3 on Windows and GTK4 on Linux, sharing a
+  Rust core. Chapter thumbnails, frame-precise stepping, synced lyrics, A–B loops, a
+  mini-player and automatic updates. Subtitle handling is the hill it is built on.
+tier: featured
+order: 3
+status: beta
+badge: Beta
+category: Native desktop app
+stack: [libmpv, "C# / WinUI 3", Rust / GTK4, shared Rust core, Velopack]
+source: https://github.com/BeFeast/ok-player
+screenshot: ok-player.png
+screenshotAlt: OK Player playing a video with chapter thumbnails and controls
+screenshotNote: Windows build, captured July 2026

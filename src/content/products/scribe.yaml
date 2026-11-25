@@ -1,0 +1,16 @@
+name: Scribe
+tagline: A private research library built from videos.
+description: >-
+  Video link in; searchable transcript, summary and topic tags out. Transcription runs on
+  rented GPUs under a daily spend cap, summaries go through a chain of models with fallback.
+  Every merge is versioned, deployed, health-checked and rolled back on failure, without
+  anyone touching a server.
+tier: featured
+order: 2
+status: production
+category: GPU transcription · Web app
+stack: [FastAPI, React, Whisper on spot GPUs, LLM chain, Chrome extension, auto-deploy + rollback]
+url: https://scribe.oklabs.uk
+source: https://github.com/BeFeast/scribe-service
+screenshot: scribe.png
+screenshotAlt: Scribe library with transcripts, summaries and tags

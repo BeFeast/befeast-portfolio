@@ -1,0 +1,12 @@
+name: KatanaDI
+tagline: Your amp, straight to your Mac.
+description: >-
+  A macOS menu-bar utility that routes the clean DI signal from a BOSS Katana over USB to
+  the Mac's output. No effects, no modelling, no DAW. Auto-detects the amp, corrects clock
+  drift, shows buffer and peak diagnostics.
+tier: compact
+order: 12
+status: beta
+category: macOS utility
+stack: [Swift, CoreAudio]
+source: https://github.com/BeFeast/KatanaDI
