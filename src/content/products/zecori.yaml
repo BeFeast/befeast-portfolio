@@ -1,11 +1,11 @@
 name: Zecori
-tagline: Your AI treasurer.
+tagline: Track AI subscriptions, usage limits and reset times.
 description: >-
   One calm view of AI subscriptions and API accounts: what you can use right now, how much
   is left and when it resets, what you have paid and what is coming. Payments, accruals and
   estimates stay separate, and it never moves money. Menu-bar widgets for macOS and Linux
   desktops.
-tier: featured
+tier: compact
 order: 9
 status: production
 category: Web app · Desktop widgets

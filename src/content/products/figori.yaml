@@ -1,12 +1,12 @@
 name: Figori
-tagline: Your numbers, in context.
+tagline: A plain-text worksheet for calculations beside your notes.
 description: >-
   A local-first calculator worksheet. Write calculations beside your notes, name values and
   reuse them, work with calendar-aware dates and currencies, and see the basis behind each
   answer. Files are plain text and stay on your machine. Signed macOS preview, Linux builds,
   a Raycast extension and a CLI.
-tier: featured
-order: 12
+tier: compact
+order: 10
 status: beta
 badge: Preview
 category: Desktop app · macOS / Linux

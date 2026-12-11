@@ -1,5 +1,5 @@
 name: OK Gobot
-tagline: A Telegram agent built for reliability over demos.
+tagline: A Telegram assistant with memory and scheduled jobs.
 description: >-
   A Telegram-first AI assistant as a single Go binary that starts in milliseconds.
   Multi-model routing, durable jobs and cron, semantic memory and browser tools, with new

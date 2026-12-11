@@ -1,11 +1,11 @@
 name: Scribe
-tagline: A private research library built from videos.
+tagline: A searchable library of videos and podcast transcripts.
 description: >-
   Video or podcast link in; searchable transcript, summary and topic tags out. Transcription
   runs on rented GPUs and moves to a fresh machine when one drops; summaries go through a
   chain of models with fallback. Any entry can be shared as a plain-text link that an AI
   assistant can read without signing in.
-tier: featured
+tier: compact
 order: 2
 status: production
 category: GPU transcription · Web app

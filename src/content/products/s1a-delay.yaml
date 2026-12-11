@@ -1,5 +1,5 @@
 name: S1A Delay
-tagline: A hybrid analog/digital delay.
+tagline: A tempo-synced delay with analog-style modulation.
 description: >-
   A delay plugin (VST3, AU) with modulation, analog-voiced emulation and tempo sync.
   Validated with pluginval at maximum strictness. macOS Apple Silicon first.
