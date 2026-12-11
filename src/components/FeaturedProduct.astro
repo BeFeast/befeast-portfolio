@@ -1,48 +1,67 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import ProductLinks from './ProductLinks.astro';
+import Screen from './Screen.astro';
 
-interface Props { entry: CollectionEntry<'products'>; image?: ImageMetadata; flip?: boolean }
-const { entry, image, flip = false } = Astro.props;
+interface Props { entry: CollectionEntry<'products'>; image?: ImageMetadata; index: number }
+const { entry, image, index } = Astro.props;
 const p = entry.data;
 ---
-<article class:list={['feature', { flip }]} id={`p-${entry.id}`}>
-  <div class="text">
-    <div class="eyebrow">{p.category}</div>
-    <h3>{p.name} {p.badge && <span class:list={['pill', { private: p.status === 'private' }]}>{p.badge}</span>}</h3>
+<article id={`p-${entry.id}`}>
+  {image && (
+    <Screen {entry} {image}>
+      <svg class="drawing" aria-hidden="true" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor">
+        {entry.id === 'okilum' && Array.from({length: 18}, (_, n) =>
+          <rect x="90" y="-65" width="620" height="630" rx="10" transform={`rotate(${n * 2.5 + 10} 400 250)`} />
+        )}
+        {entry.id === 'sonereli' && Array.from({length: 32}, (_, n) =>
+          <path d={`M-20 ${185 + n * 8} C200 ${-200 + n * 5} 565 ${810 - n * 7} 820 ${82 + n * 9}`} />
+        )}
+        {entry.id === 'provetori' && Array.from({length: 86}, (_, n) => {
+          const height = 195 + 50 * Math.sin(n / 6) * Math.cos(n / 2);
+          return <path d={`M${n * 9.5} ${250 - height}v${2 * height}`} stroke-width="2" />;
+        })}
+      </svg>
+    </Screen>
+  )}
+  <div class="copy">
+    <div class="label">
+      <span>{String(index + 1).padStart(2, '0')}</span>
+      {p.category}{p.status === 'private' && ' · In-house'}
+    </div>
+    <h3>{p.name}</h3>
     <p class="tagline">{p.tagline}</p>
-    <p class="desc">{p.description}</p>
-    <ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul>
-    <ProductLinks product={p} primaryAsButton />
-  </div>
-  <div class="shot">
-    {image ? (
-      <figure>
-        <div class="frame"><Image src={image} alt={p.screenshotAlt ?? `${p.name} screenshot`} widths={[640, 960, 1280]} sizes="(max-width: 930px) 100vw, 560px" loading="eager" /></div>
-        {p.screenshotNote && <figcaption class="frame-note">{p.screenshotNote}</figcaption>}
-      </figure>
-    ) : (
-      <div class="frame placeholder" aria-hidden="true"><span>{p.name}</span></div>
-    )}
+    <p class="description">{p.description}</p>
+    <ProductLinks product={p} />
   </div>
 </article>
 <style>
-  .feature { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); }
-  .feature:first-of-type { border-top: 0; padding-top: 0; }
-  .feature.flip .text { order: 2; }
-  .feature.flip .shot { order: 1; }
-  h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .tagline { margin-top: 10px; font-size: 19px; font-weight: 550; letter-spacing: -0.3px; color: var(--navy); }
-  .desc { margin-top: 14px; color: #4a5a7a; }
-  .chips { margin-top: 18px; }
-  .feature :global(.links) { margin-top: 22px; }
-  figure { margin: 0; }
-  .placeholder { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--tint); color: var(--muted); font-weight: 550; }
-  @media (max-width: 930px) {
-    .feature { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
-    .feature.flip .text { order: 1; }
-    .feature.flip .shot { order: 2; }
+  article {
+    display: grid; grid-template-columns: 60fr 33fr; gap: 7%; align-items: center;
+    --stage: #d3e4ff;
+    --stroke: #94b9f8;
+  }
+  article:nth-of-type(even) { grid-template-columns: 33fr 60fr; }
+  article:nth-of-type(even) .copy { grid-column: 1; grid-row: 1; }
+  #p-sonereli { --stage: var(--blue); --stroke: #78cafa; }
+  #p-provetori { --stage: #b9ebff; --stroke: #7cd6fe; }
+  .drawing { width: 100%; height: 100%; position: absolute; z-index: -1; color: var(--stroke); }
+  .copy { color: var(--navy); font-size: 17px; }
+  .label { color: var(--muted); font-size: 11px; display: flex; align-items: center; gap: 14px; }
+  .label span { display: inline-flex; align-items: center; gap: 14px; color: var(--blue); }
+  .label span::after { content: ''; width: 32px; height: 1px; background: currentColor; }
+  h3 { margin: 24px 0 14px; font-size: clamp(44px, 4.5vw, 68px); font-weight: 600; letter-spacing: -.055em; line-height: 1; }
+  .tagline { text-wrap: balance; font-size: clamp(21px, 1.7vw, 26px); line-height: 1.22; font-weight: 530; letter-spacing: -.03em; }
+  .description { font-size: clamp(16px, 1.25vw, 19px); color: var(--muted); margin: 16px 0 20px; max-width: 40ch; }
+  @media (max-width: 1050px) {
+    article { grid-template-columns: 55fr 40fr; gap: 5%; }
+    article:nth-of-type(even) { grid-template-columns: 40fr 55fr; }
+  }
+  @media (max-width: 800px) {
+    article, article:nth-of-type(even) { grid-template-columns: 1fr; gap: 28px; }
+    article:nth-of-type(even) .copy { grid-row: auto; }
+    h3 { margin: 14px 0 12px; }
+    .description { max-width: 56ch; margin: 12px 0 8px; }
   }
 </style>

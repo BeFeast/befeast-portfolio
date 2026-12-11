@@ -1,32 +1,42 @@
 ---
-const nav = [
-  { href: '/#products', label: 'Products' },
-  { href: '/#how-we-build', label: 'How we build' },
-  { href: '/#about', label: 'About' },
-];
+import Arrow from './Arrow.astro';
 ---
-<header class="topbar">
+<header id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap bar">
-    <a href="/" class="brand" aria-label="BeFeast home">
-      <img src="/brand/befeast-wordmark-colour.svg" alt="BeFeast" width="106" height="28" />
+    <a href="/" aria-label="BeFeast home">
+      <img src="/brand/befeast-wordmark-colour.svg" alt="BeFeast" width="128" height="34" />
     </a>
     <nav aria-label="Primary">
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a class="btn small" href="mailto:support@befeast.com">Get in touch</a>
+      <a href="/#products">Work</a>
+      <a href="/#about">Studio</a>
+      <a class="github" href="https://github.com/BeFeast">GitHub <Arrow /></a>
+      <a class="contact" href="mailto:support@befeast.com">Get in touch <Arrow /></a>
     </nav>
   </div>
 </header>
 <style>
-  .topbar { position: sticky; top: 0; z-index: 10; background: #f6f9ffed; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-  .brand img { height: 28px; width: auto; }
-  nav { display: flex; align-items: center; gap: 24px; }
-  nav a { color: var(--navy); font-size: 14px; font-weight: 550; }
-  nav a.btn { color: #fff; }
-  @media (max-width: 650px) {
-    .bar { height: 60px; }
-    .brand img { height: 24px; }
-    nav { gap: 14px; }
-    nav a:not(.btn) { display: none; }
+  header { border-bottom: 1px solid var(--line); }
+  .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: 12px; z-index: 10; }
+  .skip:focus { top: 1rem; }
+  .bar, nav, nav a { display: flex; align-items: center; }
+  .bar { min-height: 88px; justify-content: space-between; gap: 16px; }
+  nav { gap: clamp(24px, 3vw, 48px); }
+  nav a { min-height: 44px; font-size: 16px; font-weight: 550; color: var(--navy); gap: 5px; }
+  nav a:hover { color: var(--blue); text-decoration: none; }
+  nav .contact { white-space: nowrap; background: var(--blue); color: white; border-radius: 6px; padding: 0 18px; gap: 14px; }
+  nav .contact:hover { background: var(--navy); color: white; }
+  @media (max-width: 720px) {
+    .bar { min-height: 72px; gap: 8px; }
+    nav .github { display: none; }
+    img { width: clamp(76px, 24vw, 114px); }
+    nav { gap: 4vw; }
+    nav a { font-size: 14px; }
+    nav .contact { padding: 0 12px; min-height: 38px; gap: 6px; }
+  }
+  @media (max-width: 400px) {
+    nav { gap: 3vw; }
+    nav .contact { padding: 0 8px; }
+    nav .contact :global(svg) { display: none; }
   }
 </style>

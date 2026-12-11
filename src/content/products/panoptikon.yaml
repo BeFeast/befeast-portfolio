@@ -1,10 +1,10 @@
 name: Panoptikon
-tagline: The all-seeing eye for your network.
+tagline: A self-hosted console for network traffic and DNS logs.
 description: >-
   A self-hosted network operations console: device discovery, router management, DNS logs and
   live traffic in one operator UI, with every feature covered by an end-to-end browser test.
   Next is a Gateway mode, where Panoptikon runs the router itself.
-tier: featured
+tier: compact
 order: 4
 status: beta
 badge: In development

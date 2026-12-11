@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 /**
@@ -13,19 +14,19 @@ const products = defineCollection({
     tagline: z.string().min(1),
     /** 2–3 sentences, public-safe. */
     description: z.string().min(1),
-    /** featured = own section with screenshot; compact = small card; client = client-work card. */
+    /** featured = own section with screenshot; compact = index row; client = client-work row. */
     tier: z.enum(['featured', 'compact', 'client']),
     /** Sort key inside its tier (ascending). */
     order: z.number().int(),
     status: z.enum(['production', 'beta', 'private', 'archived']),
-    /** Short label rendered as a pill, e.g. "Beta". */
+    /** Status text, e.g. "Beta". */
     badge: z.string().optional(),
     category: z.string().min(1),
     stack: z.array(z.string()).default([]),
     /** Public product site. Only public internet hosts. */
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     /** Public source repository (github.com). */
-    source: z.string().url().optional(),
+    source: z.url().optional(),
     /** Filename inside src/assets/screens/. */
     screenshot: z.string().optional(),
     screenshotAlt: z.string().optional(),
@@ -36,7 +37,7 @@ const products = defineCollection({
     /** Rendered in the "How we build" section instead of the products list. */
     howWeBuild: z.boolean().default(false),
     /** Extra links shown after the main ones (label + url). */
-    links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),
 });
 

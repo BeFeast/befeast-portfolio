@@ -1,16 +1,13 @@
 name: Okilum
-tagline: Your Markdown vault, open in a second.
+tagline: Your Markdown vault, instantly.
 description: >-
-  A fast, native desktop app for a folder of Markdown notes. It reads the whole vault:
-  wikilinks, backlinks, properties, tables, code and Excalidraw. Saves are atomic, every note
-  keeps its history, and renaming a note updates every link to it. Plain files on your disk,
-  no account, no server.
+  Keep guitar specs and rehearsal notes in plain files on Mac, Linux or Windows. Rename a note and every link follows.
 tier: featured
 order: 0
 status: production
-category: Native desktop app · macOS / Linux / Windows
+category: Native desktop app
 stack: [Rust, GPUI, plain Markdown files, signed auto-updates]
 url: https://okilum.app
 source: https://github.com/BeFeast/okilum
 screenshot: okilum.png
-screenshotAlt: Okilum showing a note with a folder tree, a rendered image and table, and a contents panel
+screenshotAlt: Okilum showing a note about a black seven-string electric guitar, with a folder tree, photo and specifications table

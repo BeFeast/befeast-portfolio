@@ -1,5 +1,5 @@
 name: Maestro
-tagline: Our first software factory.
+tagline: Our first scheduler for coding agents.
 description: >-
   A Go daemon that ran our fleet: it picked up labelled issues, started coding agents in
   isolated git worktrees and drove their pull requests through CI and review to merge. We

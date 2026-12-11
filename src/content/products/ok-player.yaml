@@ -1,11 +1,11 @@
 name: OK Player
-tagline: A native media player for macOS, Linux and Windows.
+tagline: A native video player with frame-by-frame control.
 description: >-
   Built on libmpv, with a native shell on each platform around a shared Rust core: Swift and
   AppKit on macOS, GTK4 on Linux, WinUI 3 on Windows. Chapter thumbnails, frame-precise
   stepping, synced lyrics, A–B loops, a mini-player and signed automatic updates. Subtitle
   handling is the hill it is built on.
-tier: featured
+tier: compact
 order: 3
 status: beta
 badge: Beta
