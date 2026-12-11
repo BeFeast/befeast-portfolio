@@ -1,10 +1,27 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import ProductLinks from './ProductLinks.astro';
-interface Props { entry: CollectionEntry<'products'> }
-const p = Astro.props.entry.data;
+
+interface Props { entry: CollectionEntry<'products'>; image?: ImageMetadata }
+const { entry, image } = Astro.props;
+const p = entry.data;
 ---
 <article class="card lift compact">
+  {image && (
+    <figure>
+      <div class="frame">
+        <Image
+          src={image}
+          alt={p.screenshotAlt ?? `${p.name} screenshot`}
+          widths={[320, 480, 640, 960, 1200]}
+          sizes="(max-width: 650px) calc(100vw - 90px), (max-width: 930px) calc(50vw - 90px), 320px"
+        />
+      </div>
+      {p.screenshotNote && <figcaption class="frame-note">{p.screenshotNote}</figcaption>}
+    </figure>
+  )}
   <div class="eyebrow">{p.category}</div>
   <h3>{p.name} {p.badge && <span class:list={['pill', { private: p.status === 'private' }]}>{p.badge}</span>}</h3>
   <p class="tagline">{p.tagline}</p>
@@ -13,7 +30,10 @@ const p = Astro.props.entry.data;
   {(p.url || p.source) && <ProductLinks product={p} />}
 </article>
 <style>
-  .compact { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .compact { min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  figure { margin: 0 0 8px; }
+  .compact .frame { aspect-ratio: 16 / 10; background: var(--tint); }
+  .compact .frame :global(img) { height: 100%; object-fit: contain; }
   .compact .eyebrow { margin-bottom: 2px; }
   h3 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .tagline { font-weight: 550; color: var(--navy); }

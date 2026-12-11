@@ -8,19 +8,25 @@ interface Props { entry: CollectionEntry<'products'>; image?: ImageMetadata }
 const { entry, image } = Astro.props;
 const p = entry.data;
 const steps = [
-  ['Issue', 'Work starts as a tracked issue with a label. No chat threads, no verbal briefs.'],
-  ['Agent', 'Maestro hands the issue to an AI coding agent in its own git worktree.'],
-  ['Pull request', 'The agent opens a PR. CI builds and tests it like any other change.'],
-  ['Review gate', 'An automated review has to pass. Risky actions wait for a human.'],
-  ['Merge and deploy', 'Green means merged, versioned, deployed and health-checked. Failures roll back.'],
+  ['Issue', 'Work starts as a tracked issue. No chat threads, no verbal briefs.'],
+  ['Pick a model', `${p.name} matches the task to a model by the kind of work, its risk and the quota left.`],
+  ['Agent', 'A coding agent works in its own git worktree and opens a pull request.'],
+  ['Gate and review', 'Every change passes a gate. Risky ones also need a review from a different model family.'],
+  ['Installed', 'Merged changes are installed on our own machines, and the issue closes with the build that fixed it.'],
+];
+const rules = [
+  ['Receipts', 'Every launch and every install is one line in a journal we can audit later.'],
+  ['Quota-aware', 'Zecori tells the scheduler how much each subscription has left before it picks.'],
+  ['Independent review', 'A reviewer never comes from the same model family as the author.'],
+  ['One stop switch', 'A single command halts new launches across every project.'],
 ];
 ---
 <section id="how-we-build" aria-labelledby="hwb-title">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">How we build</div>
-      <h2 id="hwb-title">One orchestrator, a fleet of agents, human judgement where it matters.</h2>
-      <p class="lede">Every product on this page is built and shipped through {p.name}, our own software factory.</p>
+      <h2 id="hwb-title">Agents do the typing. Every change still passes a gate.</h2>
+      <p class="lede">A small scheduler hands each task to the model that fits it. The work ends as a reviewed pull request and an installed build, never as a chat transcript.</p>
     </div>
     <div class="grid">
       <div class="text">
@@ -32,9 +38,16 @@ const steps = [
       </div>
       <div class="shot">
         {image ? (
-          <div class="frame"><Image src={image} alt={p.screenshotAlt ?? 'Maestro dashboard'} widths={[640, 960, 1280]} sizes="(max-width: 930px) 100vw, 640px" loading="eager" /></div>
+          <div class="frame"><Image src={image} alt={p.screenshotAlt ?? `${p.name} screenshot`} widths={[640, 960, 1280]} sizes="(max-width: 930px) 100vw, 640px" loading="eager" /></div>
         ) : (
-          <div class="frame placeholder" aria-hidden="true"><span>{p.name}</span></div>
+          <dl class="rules card">
+            {rules.map(([t, d]) => (
+              <div>
+                <dt>{t}</dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
         )}
       </div>
     </div>
@@ -55,7 +68,11 @@ const steps = [
   .desc { margin-top: 14px; color: #4a5a7a; }
   .chips { margin-top: 18px; }
   .grid :global(.links) { margin-top: 22px; }
-  .placeholder { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--tint); color: var(--muted); font-weight: 550; }
+  .rules { margin: 0; padding: 0; overflow: hidden; }
+  .rules > div { padding: 18px 22px; border-top: 1px solid var(--line); }
+  .rules > div:first-child { border-top: 0; }
+  .rules dt { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .rules dd { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
   .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .steps li { padding: 18px 18px 20px; }
   .n { display: block; font-size: 11px; font-weight: 650; letter-spacing: 2px; color: var(--blue); margin-bottom: 10px; }

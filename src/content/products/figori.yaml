@@ -6,7 +6,7 @@ description: >-
   answer. Files are plain text and stay on your machine. Signed macOS preview, Linux builds,
   a Raycast extension and a CLI.
 tier: featured
-order: 5
+order: 12
 status: beta
 badge: Preview
 category: Desktop app · macOS / Linux

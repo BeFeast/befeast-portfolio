@@ -10,3 +10,6 @@ status: production
 category: AI agent · Telegram
 stack: [Go, Telegram Bot API, embeddings, headless browser]
 source: https://github.com/BeFeast/ok-gobot
+screenshot: ok-gobot.png
+screenshotAlt: OK Gobot Jobs view showing running, pending and completed example jobs
+screenshotNote: Demo jobs

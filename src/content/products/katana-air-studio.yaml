@@ -1,0 +1,15 @@
+name: Katana Air Studio
+tagline: The Katana-Air, wired into your Mac.
+description: >-
+  Controls a BOSS Katana-Air over Bluetooth MIDI in place of BOSS Tone Studio, routes its USB
+  audio through the Mac with a low-latency DI path, and hosts an eight-slot pedalboard of
+  built-in blocks, CLAP plugins and AudioUnits.
+tier: featured
+order: 5
+status: beta
+badge: Beta
+category: macOS audio app
+stack: [Rust, CoreAudio, BLE-MIDI, CLAP / AU]
+source: https://github.com/BeFeast/katana-air-studio
+screenshot: katana-air-studio.png
+screenshotAlt: Katana Air Studio signal chain from the amp USB input through gate, tuner, amp model and effects to the audio interface

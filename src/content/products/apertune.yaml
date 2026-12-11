@@ -3,10 +3,13 @@ tagline: A tuner that snaps into focus.
 description: >-
   A chromatic tuner plugin (CLAP, VST3, AU) with a rangefinder metaphor: pitch locks onto a
   centre reticle. Custom tunings for 4 to 9 strings, 432–448 Hz reference, cues that do not
-  rely on colour.
+  rely on colour. Signed universal build for macOS.
 tier: compact
-order: 11
+order: 12
 status: beta
 category: Audio plugin
 stack: ["C++", JUCE, CLAP / VST3 / AU]
 source: https://github.com/BeFeast/apertune
+screenshot: apertune.png
+screenshotAlt: Apertune locked onto low E at 82.4 Hz with a centered reticle
+screenshotNote: Tuner locked on low E

@@ -1,0 +1,17 @@
+name: Provetori
+tagline: Any song, split into a rehearsal-ready session.
+description: >-
+  Upload a recording or paste a link and get vocals, drums, bass, guitar, keys and the rest as
+  separate stems, laid out under a song map with sections, chords and a bar grid. Mute, solo
+  and loop the hard parts in the browser, or take a DAWproject file into Bitwig, Studio One or
+  Reaper. We built it for our own rehearsals.
+tier: featured
+order: 10
+status: private
+badge: In-house
+category: Audio · Web app
+stack: [Go, Postgres queue, stem separation on rented GPUs, chord and tempo detection, DAWproject export]
+url: https://provetori.app
+source: https://github.com/BeFeast/RehearseKit
+screenshot: provetori.png
+screenshotAlt: Provetori session with song sections, a chord lane and six separated stems

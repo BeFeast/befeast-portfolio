@@ -8,7 +8,7 @@ Public studio showcase for BeFeast at portfolio.befeast.com. Code facts for agen
 - Products are data: `src/content/products/*.yaml`, schema in `src/content.config.ts`. Adding a product means adding one YAML file (and optionally one PNG in `src/assets/screens/`).
 - Visual family: pomoi cabinet look with the BeFeast palette. Tokens: paper `#F6F9FF`, navy `#163065`, cobalt `#2563EB`, sky `#38BDF8`, ink `#182B4E`, muted `#73809A`, line `#DCE4F1`. White cards, 1px hairlines, radii 4–8px, no gradients, shadows only on hover. Archivo only.
 - Branding: the `beFeast` wordmark from `public/brand/` and the `bF` favicon. Do not draw a new mark, do not use the monogram large, do not add the tile avatar.
-- Page order: Header → Hero → Stats → Products (featured, alternating rows with screenshot) → How we build (Maestro + 5-step pipeline) → More from the studio (compact cards) → Client work (only if a client entry is enabled) → About → Contact → Footer.
+- Page order: Header → Hero → Stats → Products (featured, alternating rows with screenshot) → How we build (Launch + 5-step pipeline) → More from the studio (compact cards) → Client work (only if a client entry is enabled) → About → Contact → Footer.
 - `scripts/`: `check-dist.sh`, `check-links.sh`, `contact-sheet.py`, `build-og.sh`, `deploy.sh`.
 
 ## Commands
@@ -31,7 +31,7 @@ Public studio showcase for BeFeast at portfolio.befeast.com. Code facts for agen
 
 ## Hard rules
 
-1. **No internal hosts, ever.** Exclude private network addresses and internal hostnames from tracked files and from `dist/`. The only `*.oklabs.uk` hosts allowed are `karaoke.oklabs.uk` and `scribe.oklabs.uk` (public through Cloudflare). `scripts/check-dist.sh` enforces this.
+1. **No internal hosts, ever.** Exclude private network addresses and internal hostnames from tracked files and from `dist/`. The only `*.oklabs.uk` hosts allowed are `sonereli.oklabs.uk`, `karaoke.oklabs.uk` (its old address) and `scribe.oklabs.uk` (public through Cloudflare). `scripts/check-dist.sh` enforces this.
 2. **Public links only.** `url:` must be a public product site; `source:` must be a public `github.com/BeFeast/...` repo that returns 200. Verify before adding.
 3. **Screenshots** must not show e-mail addresses, spend, IP addresses, device names, internal host names or personal content. Blur or crop before committing. Keep files under ~1600px wide.
 4. **Client work** stays `enabled: false` until the client has agreed to be listed.

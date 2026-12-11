@@ -5,7 +5,11 @@ description: >-
   Validated with pluginval at maximum strictness. macOS Apple Silicon first.
 tier: compact
 order: 14
-status: private
-badge: Private
+status: beta
+badge: Prototype
 category: Audio plugin
 stack: ["C++20", JUCE 8, CMake]
+source: https://github.com/BeFeast/S1ADelay
+screenshot: s1a-delay.png
+screenshotAlt: S1A Delay editor with time, feedback, mix, filter and modulation controls
+screenshotNote: Delay and modulation controls

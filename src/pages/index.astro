@@ -10,9 +10,9 @@ import HowWeBuild from '../components/HowWeBuild.astro';
 
 const all = (await getCollection('products', ({ data }) => data.enabled)).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((e) => e.data.tier === 'featured' && !e.data.howWeBuild);
-const compact = all.filter((e) => e.data.tier === 'compact');
+const compact = all.filter((e) => e.data.tier === 'compact' && !e.data.howWeBuild);
 const client = all.filter((e) => e.data.tier === 'client');
-const maestro = all.find((e) => e.data.howWeBuild);
+const howWeBuild = all.find((e) => e.data.howWeBuild);
 
 // Screenshots live in src/assets/screens/<file>. Missing files render a placeholder, so the build never blocks on captures.
 const screens = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.{png,jpg,jpeg,webp}', { eager: true });
@@ -20,24 +20,24 @@ const shot = (file?: string) => (file ? screens[`/src/assets/screens/${file}`]?.
 
 const title = 'BeFeast — Small studio. Real products.';
 const description =
-  'BeFeast is a small software studio that designs, builds and runs its own products: GPU audio pipelines, desktop apps and developer infrastructure, on its own hardware, with a fleet of AI agents.';
+  'BeFeast is a small software studio that designs, builds and runs its own products: desktop apps, GPU audio pipelines and developer infrastructure, on its own hardware, with AI agents doing much of the typing.';
 ---
 <Base title={title} description={description}>
   <Hero />
-  <Stats products={all.length} platforms={4} />
+  <Stats products={all.length} platforms={5} />
 
   <section id="products" aria-labelledby="products-title">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Products</div>
         <h2 id="products-title">Built here, run here.</h2>
-        <p class="lede">Each of these is in use today, on hardware we own. Sources are public where the product is.</p>
+        <p class="lede">Most of these are in daily use, on hardware we own. Sources are public where the product is.</p>
       </div>
       {featured.map((e, i) => <FeaturedProduct entry={e} image={shot(e.data.screenshot)} flip={i % 2 === 1} />)}
     </div>
   </section>
 
-  {maestro && <HowWeBuild entry={maestro} image={shot(maestro.data.screenshot)} />}
+  {howWeBuild && <HowWeBuild entry={howWeBuild} image={shot(howWeBuild.data.screenshot)} />}
 
   <section id="more" aria-labelledby="more-title">
     <div class="wrap">
@@ -45,7 +45,7 @@ const description =
         <div class="eyebrow">More from the studio</div>
         <h2 id="more-title">Plugins, utilities and sharp little tools.</h2>
       </div>
-      <div class="cards">{compact.map((e) => <CompactCard entry={e} />)}</div>
+      <div class="cards">{compact.map((e) => <CompactCard entry={e} image={shot(e.data.screenshot)} />)}</div>
     </div>
   </section>
 

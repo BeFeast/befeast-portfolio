@@ -1,17 +1,17 @@
 name: Sonereli
 tagline: Karaoke for the songs you love.
 description: >-
-  Paste a link to a song and get separated vocals, a backing track and synced lyrics,
-  ready for a performance in the browser. Stem separation runs on serverless GPUs, lyrics
-  come from open lyric databases with alignment and a speech-recognition fallback. The
-  performance console has a live vocal fader and A–B loops for practising the hard parts.
+  Paste a link to a song and get separated vocals, a backing track and synced lyrics, ready
+  to sing. Stem separation runs on serverless GPUs; lyrics come from open lyric databases
+  with alignment and a speech-recognition fallback. The phone-first app has a live vocal
+  fader, A–B loops for the hard parts and a shared song catalogue. The iPhone app is in
+  TestFlight.
 tier: featured
 order: 1
 status: production
-category: GPU audio pipeline · Web app
-stack: [FastAPI, React, Web Audio, RunPod serverless GPU, BS-Roformer, Whisper, Postgres]
-url: https://karaoke.oklabs.uk
+category: GPU audio pipeline · Web app · iPhone
+stack: [FastAPI, React, Web Audio, serverless GPUs, BS-Roformer, Whisper, Postgres, SwiftUI]
+url: https://sonereli.oklabs.uk
 source: https://github.com/BeFeast/karaoke
 screenshot: sonereli.png
-screenshotAlt: Sonereli song page with waveform, synced lyrics and the original-vocal fader
-screenshotNote: Sonereli redesign preview
+screenshotAlt: Sonereli song page with cover art, synced lyrics with instrumental gaps, and the original-vocal fader

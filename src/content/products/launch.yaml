@@ -1,0 +1,14 @@
+name: Launch
+tagline: The right model for every task.
+description: >-
+  A small command-line scheduler. For each change it scores the available models by how well
+  they fit the kind of work and how much quota they have left, spreads related tasks across
+  model families, keeps reviews away from the author's family, and writes a receipt for every
+  launch and every install.
+tier: compact
+order: 0
+status: production
+category: Dev infrastructure · Agent scheduling
+stack: [Python, model policy in YAML, Zecori quota feed, JSONL receipts]
+source: https://github.com/BeFeast/launch
+howWeBuild: true

@@ -1,0 +1,14 @@
+name: Toroid
+tagline: A guitar studio for Linux.
+description: >-
+  Two parts in one app. Rig edits Axe-Fx III and HX Stomp presets. Song is a small DAW built
+  around a guitar take: bars, tracks, recording, re-amping and mixdown.
+tier: compact
+order: 11
+status: private
+badge: Private
+category: Linux audio app
+stack: [Rust, Linux audio, Axe-Fx / HX protocols]
+screenshot: toroid.png
+screenshotAlt: Toroid Rig displaying an amp block and the Clean Demo signal chain
+screenshotNote: Rig editor with a demo preset

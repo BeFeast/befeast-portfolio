@@ -6,7 +6,11 @@ description: >-
   what it actually cost.
 tier: compact
 order: 15
-status: private
-badge: Private
+status: beta
+badge: Prototype
 category: Web app
-stack: [Next.js, FastAPI, Postgres]
+stack: [Next.js, FastAPI, Postgres, Redis]
+source: https://github.com/BeFeast/GearIQ
+screenshot: geariq.png
+screenshotAlt: GearIQ landing page introducing purchase tracking, fee estimates and analytics
+screenshotNote: Prototype landing page

@@ -17,7 +17,7 @@ const products = defineCollection({
     tier: z.enum(['featured', 'compact', 'client']),
     /** Sort key inside its tier (ascending). */
     order: z.number().int(),
-    status: z.enum(['production', 'beta', 'private']),
+    status: z.enum(['production', 'beta', 'private', 'archived']),
     /** Short label rendered as a pill, e.g. "Beta". */
     badge: z.string().optional(),
     category: z.string().min(1),
