@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import studio from '../assets/illustrations/studio.png';
 import ProductLinks from './ProductLinks.astro';
 
 interface Props { entry?: CollectionEntry<'products'> }
@@ -7,31 +9,41 @@ const { entry } = Astro.props;
 ---
 <section id="about" aria-labelledby="about-title">
   <div class="wrap studio">
+    <Image
+      class="illustration"
+      src={studio}
+      alt="A robot in headphones plays an electric guitar beside a laptop and MIDI keyboard."
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 800px) 90vw, 44vw"
+      quality={90}
+    />
     <div>
       <div class="label">The studio</div>
       <h2 id="about-title">A studio the size <br />of one desk.</h2>
-    </div>
-    <div id="how-we-build">
-      <p>We design for our own routines, from keeping notes to rehearsing a set. We also run the servers and look after each release.</p>
-      {entry && (
-        <div class="process" id={`p-${entry.id}`}>
-          <h3>How we build</h3>
-          <p>We built {entry.data.name} to match each issue to a coding agent. We test every change. For riskier work, we ask a different model family to review the code.</p>
-          <ProductLinks product={entry.data} sourceLabel={`${entry.data.name} on GitHub`} />
-        </div>
-      )}
+      <div id="how-we-build">
+        <p>We write code, sketch interfaces and record guitar takes at the same desk. Most of our tools start with something we need ourselves.</p>
+        {entry && (
+          <div class="process" id={`p-${entry.id}`}>
+            <h3>How we build</h3>
+            <p>We built {entry.data.name} to match each issue to an AI coding agent. We test every change. For riskier work, we ask a different model family to review the code.</p>
+            <ProductLinks product={entry.data} sourceLabel={`${entry.data.name} on GitHub`} />
+          </div>
+        )}
+      </div>
     </div>
   </div>
 </section>
 <style>
   section { padding-block: clamp(68px, 8vw, 128px); }
-  .studio { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
-  .label { color: var(--blue); margin-bottom: 24px; }
-  h2 { font-size: clamp(40px, 4.6vw, 68px); line-height: 1.04; }
-  #how-we-build > p { font-size: clamp(21px, 2vw, 30px); line-height: 1.32; letter-spacing: -.03em; color: var(--navy); }
+  .studio { display: grid; grid-template-columns: 1.12fr 1fr; gap: 7%; align-items: center; }
+  .illustration { width: 100%; }
+  .label { color: var(--blue); margin-bottom: 18px; }
+  h2 { font-size: clamp(38px, 4vw, 60px); line-height: 1.04; margin-bottom: 20px; }
+  #how-we-build > p { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.32; letter-spacing: -.03em; color: var(--navy); }
   .process { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 17px; }
   .process p { margin: 12px 0; color: var(--muted); }
   @media (max-width: 800px) {
-    .studio { grid-template-columns: 1fr; gap: 26px; }
+    .studio { grid-template-columns: 1fr; gap: 38px; }
+    .illustration { max-width: 480px; margin-inline: auto; }
   }
 </style>

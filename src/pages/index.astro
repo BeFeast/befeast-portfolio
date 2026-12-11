@@ -17,7 +17,7 @@ const launch = all.find(e => e.data.howWeBuild);
 
 const screens = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.{png,jpg,jpeg,webp}', { eager: true });
 const shot = (file?: string) => (file ? screens[`/src/assets/screens/${file}`]?.default : undefined);
-const windows = ['provetori', 'okilum', 'sonereli'].flatMap(id => {
+const windows = ['sonereli', 'provetori', 'okilum'].flatMap(id => {
   const entry = all.find(product => product.id === id);
   const image = shot(entry?.data.screenshot);
   return entry && image ? [{ entry, image }] : [];

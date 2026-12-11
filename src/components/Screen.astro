@@ -33,7 +33,7 @@ const alt = screenshotAlt ?? `${name} screenshot`;
       </svg>
     </button>
   </div>
-  <Image src={image} alt={alt} width={Math.min(image.width, 1800)} quality={92} />
+  <img src={image.src} alt={alt} loading="lazy" width={image.width} height={image.height} />
   {screenshotNote && <p>{screenshotNote}</p>}
 </dialog>
 <style>
@@ -50,21 +50,27 @@ const alt = screenshotAlt ?? `${name} screenshot`;
     background: var(--stage, #dce9ff);
     cursor: zoom-in;
   }
-  .screen img { width: 84%; border-radius: 6px; outline: 1px solid #16306530; transition: transform .3s; }
+  .screen img {
+    width: 84%; border-radius: 6px; transition: transform .3s;
+    outline: 1px solid #16306530; outline-offset: -1px;
+  }
+  [commandfor="screen-okilum"] img { width: 91%; }
   .zoom {
     position: absolute; right: 14px; bottom: 14px;
     display: grid; place-items: center; background: white; color: var(--navy);
     width: 36px; height: 36px; border-radius: 4px;
   }
-  .small { aspect-ratio: 1.8; border-radius: 4px; outline: 1px solid #16306528; background: #e6ecf7; }
-  .small img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .small { aspect-ratio: auto; border-radius: 5px; background: transparent; }
+  .small img { width: 100%; border-radius: inherit; }
+  /* The window capture includes a transparent rim. Clip inside the opaque pixels. */
+  [commandfor="screen-figori"] img { transform: scale(1.015); }
   .screen:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   .small .zoom { inset: 0; margin: auto; opacity: 0; }
   @media (hover: none) {
     .small .zoom { inset: auto 3px 3px auto; width: 20px; height: 20px; opacity: 1; }
     .small .zoom svg { width: 13px; }
   }
-  .screen:is(:hover,:focus-visible) img { transform: scale(1.04); }
+  .screen:not(.small):is(:hover,:focus-visible) img { transform: scale(1.04); }
   .screen:is(:hover,:focus-visible) .zoom { opacity: 1; color: var(--blue); }
   dialog {
     background: var(--paper); border: 0; padding: 0 14px 14px;
@@ -72,7 +78,11 @@ const alt = screenshotAlt ?? `${name} screenshot`;
   }
   :global(html:has(dialog:modal)) { overflow: hidden; }
   dialog::backdrop { background: #091d43de; }
-  dialog img { max-height: calc(95dvh - 120px); object-fit: contain; width: auto; margin: auto; }
+  dialog img { max-height: calc(95dvh - 120px); width: auto; margin: auto; border-radius: 8px; }
+  /* Exclude the faint desktop border outside the captured window. */
+  #screen-okilum img, [commandfor="screen-okilum"] img { clip-path: inset(.6% .3% 0 round 1% / 2%); }
+  #screen-figori img { clip-path: inset(.25% round 1.3% / 1.8%); }
+  #screen-katana-air-studio img { border-radius: 1.3% / 2.4%; }
   .caption { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 1em; }
   .caption button { padding: 10px; margin-right: -6px; }
   .caption button:hover { color: var(--blue); }

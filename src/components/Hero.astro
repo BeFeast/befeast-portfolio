@@ -33,9 +33,30 @@ const { windows } = Astro.props;
       <use href="#cross" /><use href="#cross" x="100%" />
       <use href="#cross" y="100%" /><use href="#cross" x="100%" y="100%" />
     </svg>
+    <svg class="pick" viewBox="0 0 146 130" fill="none" stroke-linejoin="round" aria-hidden="true">
+      <g stroke="var(--navy)" stroke-width="3">
+        <path fill="var(--sky)" d="M34 45C43 20 95 9 113 25C127 39 113 98 96 111C83 122 35 84 32 59Z" />
+        <path fill="var(--blue)" d="M32 39C41 14 93 3 111 19C125 33 111 92 94 105C81 116 33 78 30 53Z" />
+      </g>
+      <path stroke="white" stroke-width="3" stroke-linecap="round" d="M41 43Q46 31 64 25M71 23l4-1" />
+      <g transform="rotate(-20 77 55)" fill="none" stroke="white" stroke-width="5" stroke-linecap="round">
+        <path d="m63 44-12 10 12 10m26-20 12 10-12 10M81 39 71 69" />
+      </g>
+      <path d="M10 21 19 30M31 7l3 12M4 40l12 3" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
+      <path fill="var(--sky)" d="M130 68Q132 83 146 84Q132 86 130 101Q128 86 114 84Q128 83 130 68"/>
+    </svg>
     {windows.map(({entry, image}) => (
-      <a href={`#p-${entry.id}`} aria-label={`Explore ${entry.data.name}`}>
-        <Image src={image} alt="" widths={[480, 800, 1100]} sizes="(max-width: 800px) 70vw, 38vw" loading="eager" />
+      <a class={entry.id} href={`#p-${entry.id}`} aria-label={`Explore ${entry.data.name}`}>
+        <span class="window">
+          {entry.id === 'okilum' ? (
+            <>
+              <span class="caption">{entry.data.name} <span>Music / Guitars</span> <Arrow direction="down" /></span>
+              <span class="detail"><img src={image.src} alt="" width={image.width} height={image.height} fetchpriority="high" /></span>
+            </>
+          ) : (
+            <Image src={image} alt="" widths={[480, 800, 1100]} sizes="(max-width: 800px) 70vw, 38vw" quality={92} loading="eager" />
+          )}
+        </span>
       </a>
     ))}
   </div>
@@ -75,11 +96,27 @@ const { windows } = Astro.props;
     transform: translate(var(--offset), var(--offset));
     background: #d8e7ff; border: 1px solid #84aaf4; border-radius: inherit;
   }
-  .desk img { width: 100%; border-radius: inherit; outline: 1px solid #16306550; outline-offset: -1px; }
-  .desk a:nth-of-type(1) { width: 72%; top: -6%; left: 22%; rotate: 8deg; }
-  .desk a:nth-of-type(2) { width: 76%; bottom: -3%; right: 1.5%; rotate: 6deg; }
-  .desk a:nth-of-type(3) { width: 73%; top: 17%; left: 1%; rotate: -6deg; }
-  .desk a:nth-of-type(3)::before { background: var(--blue); border-color: var(--blue); }
+  .pick { position: absolute; width: 18%; left: 2%; top: 1%; rotate: 4deg; }
+  .window {
+    display: block; overflow: hidden; border-radius: inherit;
+    border: 1px solid #16306555; background: white;
+  }
+  .window img { width: 100%; }
+  .desk .sonereli { width: 70%; top: -6%; left: 23%; rotate: 8deg; }
+  .desk .provetori { width: 68%; bottom: -4%; right: 1.5%; rotate: 7deg; }
+  .desk .okilum { width: 78%; top: 23%; left: 1%; rotate: -6deg; container-type: inline-size; }
+  .okilum .window { border-color: #8ca6d8; }
+  .caption {
+    display: flex; align-items: center; padding: 0 5%; gap: 3%;
+    height: 10cqw; font-size: 4cqw; font-weight: 640; letter-spacing: -.03em;
+    border-bottom: 1px solid var(--line);
+  }
+  .caption span { font-size: 3.2cqw; font-weight: 480; color: var(--muted); margin-right: auto; }
+  /* Frame the guitar note from the 1440 × 690 capture. The feature below shows the full app. */
+  .detail { display: block; position: relative; aspect-ratio: 680 / 342; overflow: hidden; }
+  .detail img { position: absolute; max-width: none; width: calc(100% * 1440 / 680); left: calc(-100% * 412 / 680); top: calc(-100% * 264 / 342); }
+  .desk a:hover { text-decoration: none; }
+  .desk .okilum::before { background: var(--blue); border-color: var(--blue); }
   .desk a:is(:hover,:focus-visible) { z-index: 1; transform: translateY(-4px) scale(1.03); box-shadow: 0 18px 42px #16306538; }
   .desk a:focus-visible { z-index: 2; outline: 3px solid var(--blue); outline-offset: 5px; }
   @media (max-width: 1000px) {

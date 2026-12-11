@@ -1,7 +1,7 @@
 name: Okilum
 tagline: Your Markdown vault, instantly.
 description: >-
-  Open a folder of notes on Mac, Linux or Windows. Rename a note and every link follows. Your files stay on disk.
+  Keep guitar specs and rehearsal notes in plain files on Mac, Linux or Windows. Rename a note and every link follows.
 tier: featured
 order: 0
 status: production
@@ -10,4 +10,4 @@ stack: [Rust, GPUI, plain Markdown files, signed auto-updates]
 url: https://okilum.app
 source: https://github.com/BeFeast/okilum
 screenshot: okilum.png
-screenshotAlt: Okilum showing a note with a folder tree, a rendered image and table, and a contents panel
+screenshotAlt: Okilum showing a note about a black seven-string electric guitar, with a folder tree, photo and specifications table
